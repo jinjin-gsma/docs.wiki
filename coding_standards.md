@@ -113,3 +113,81 @@ Unfortunately, some errors can't be auto fixed, then you need to fix them by han
 * [Naming Conventions](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#naming-conventions)
 * [Abbreviations and Acronyms](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#abbreviations-and-acronyms)
 * [Iteration](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#iteration)
+
+
+### PHP coding standards fixer
+
+We are using [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) to identify coding standards problems and fix them automatically.
+
+#### Installation
+Locally:
+Download the [php-cs-fixer.phar](https://cs.symfony.com/download/php-cs-fixer-v2.phar) file and store it somewhere on your computer.
+Globally:
+```
+$ composer global require friendsofphp/php-cs-fixer
+```
+
+#### Configuration
+Create a file with name `.php_cs.dist` in the root directory of your project and copy below content in your file
+```
+<?php
+$finder = PhpCsFixer\Finder::create()
+    ->in(__DIR__)
+;
+
+return PhpCsFixer\Config::create()
+    ->setRules([
+    	'single_quote' => true,
+    	'indentation_type' => true,
+    	'array_indentation' => true,
+        'trailing_comma_in_multiline_array' => ['after_heredoc' => true],
+        'braces' => [
+        	'position_after_functions_and_oop_constructs' => 'same',
+        	'allow_single_line_closure' => true,
+        ],
+        'elseif' => true,
+        'full_opening_tag' => true,
+        'no_trailing_whitespace' => true,
+        'no_trailing_whitespace_in_comment' => true,
+        'no_closing_tag' => true,
+        'not_operator_with_successor_space' => true,
+        'ternary_operator_spaces' => true,
+        'unary_operator_spaces' => true,
+        'binary_operator_spaces' => true,
+        'switch_case_space' => true,
+        'whitespace_after_comma_in_array' => true,
+        'method_argument_space' => true,
+        'cast_spaces' => ['space' => 'single'],
+        'no_spaces_after_function_name' => true,
+        'space_inside_parenthesis' => true,
+    ])
+    ->setIndent("\t")
+    ->setLineEnding("\r\n")
+    ->setFinder($finder)
+;
+```
+
+### Usage
+```
+$ php php-cs-fixer.phar fix /path/to/code
+```
+Example of output:
+```
+$ php /Users/jinjin/.composer/vendor/bin/php-cs-fixer fix
+Loaded config default from "/Applications/Ampps/www/membership/wp-content/plugins/plugin_temp/plugin_membership_operator_associate_templates/.php_cs.dist".
+Using cache file ".php_cs.cache".
+   1) associate_members_template.php
+   2) plugin_membership_operator_associate_templates.php
+   3) page_templater.php
+   4) gsmapull.php
+   5) full_members_template.php
+
+Fixed all files in 0.072 seconds, 12.000 MB memory used
+```
+
+#### Coding standards not covered by ESLint rules
+* [Space Usage](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#space-usage) PHP-CS-Fixer can't add space inside parentheses
+* [Naming Conventions](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#naming-conventions)
+* [Self-Explanatory Flag Values for Function Arguments](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#self-explanatory-flag-values-for-function-arguments)
+* [Interpolation for Naming Dynamic Hooks](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#interpolation-for-naming-dynamic-hooks)
+* [Yoda Conditions](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#yoda-conditions)
