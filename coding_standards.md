@@ -108,4 +108,8 @@ npx eslint --fix yourfile.js
 Unfortunately, some errors can't be auto fixed, then you need to fix them by hand.
 
 #### Coding standards not covered by ESLint rules
-
+* [Multi-line Statements](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#multi-line-statements)
+* [Chained Method Calls](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#chained-method-calls)
+* [Naming Conventions](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#naming-conventions)
+* [Abbreviations and Acronyms](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#abbreviations-and-acronyms)
+* [Iteration](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/#iteration)
