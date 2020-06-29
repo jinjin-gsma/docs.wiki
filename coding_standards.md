@@ -191,3 +191,7 @@ Fixed all files in 0.072 seconds, 12.000 MB memory used
 * [Self-Explanatory Flag Values for Function Arguments](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#self-explanatory-flag-values-for-function-arguments)
 * [Interpolation for Naming Dynamic Hooks](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#interpolation-for-naming-dynamic-hooks)
 * [Yoda Conditions](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/#yoda-conditions)
+
+## Useful links
+* [Rules list for PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer#rules)
+* [Rules list for ESLint](https://eslint.org/docs/rules/)
